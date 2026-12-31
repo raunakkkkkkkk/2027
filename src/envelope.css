@@ -1,0 +1,207 @@
+.stage {
+  position: relative;
+  width: var(--envelope-width);
+  aspect-ratio: 1.69;
+  container-type: inline-size;
+  perspective: 1150px;
+  -webkit-tap-highlight-color: transparent;
+}
+.stage::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: -48% -35%;
+  background: radial-gradient(ellipse closest-side, #ffc06838, #ffc58018 60%, transparent);
+}
+.envelope, .packet, .back, .pocket, .base-shadow,
+.base-fold, .wing, .lid-front, .lid-face, .lid-inside,
+.lid-shade, .edging, .wax, .wax-whole, .wax-piece {
+  position: absolute;
+  inset: 0;
+}
+
+.envelope {
+  --lift: 0;
+  cursor: grab;
+  touch-action: none;
+  border-radius: .65cqw;
+  transform-style: preserve-3d;
+}
+.envelope.held, .envelope.held .seal { cursor: grabbing; }
+.packet {
+  transform: rotate(-4deg);
+  perspective: 1250px;
+}
+.back {
+  border-radius: .68cqw;
+  background:
+    linear-gradient(175deg, #81532935, #442e158f 75%),
+    linear-gradient(102deg, #dfbb86, #b49065 67%, #9f7e58);
+  border-top: 1px solid #d7b57b;
+  box-shadow:
+    0 .23cqw 0 #b49365,
+    .1cqw .42cqw 0 #7a5a3c,
+    .28cqw .7cqw .89cqw #120905cc,
+    1.3cqw calc(2.4cqw + var(--lift) * 2.2cqw) calc(4.8cqw + var(--lift) * 2.2cqw) #020205db,
+    3.4cqw 5.8cqw 10cqw #030409a3;
+}
+.stock { isolation: isolate; }
+.stock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--grain) center / 91cqw auto;
+  filter: saturate(.1) brightness(.62) contrast(4.9);
+  mix-blend-mode: multiply;
+  opacity: .56;
+  pointer-events: none;
+}
+.insert {
+  position: absolute;
+  z-index: 2;
+  inset: 5% 3.4% 6%;
+  background:
+    linear-gradient(#ba955e4d, transparent 16%, #835d2429 99%),
+    linear-gradient(115deg, #fffef3 28%, #fcecd1);
+  border-radius: .48cqw;
+  box-shadow: 0 .32cqw .13cqw #c2a47d, .4cqw 1.3cqw 3cqw #34190959;
+  display: grid;
+  place-items: center;
+}
+.insert::after {
+  content: '';
+  position: absolute;
+  inset: 2.1cqw;
+  border: 1px solid #b0895566;
+}
+.insert span {
+  color: #b4894d;
+  font: 400 8cqw/1 var(--serif);
+}
+.pocket {
+  z-index: 3;
+  border-radius: .68cqw;
+  overflow: hidden;
+}
+.wing.left {
+  clip-path: polygon(0 0, 49% 54%, 0 100%);
+  background: linear-gradient(135deg, #fff5db, #f0d6af 46%, #e1bf93);
+  box-shadow: inset 1px 0 1px #fff5e7;
+}
+.wing.right {
+  clip-path: polygon(100% 0, 51% 54%, 100% 100%);
+  background: linear-gradient(233deg, #f0dcba, #d5b389 55%, #c19d6e);
+  box-shadow: inset -1px 0 1px #a68056;
+}
+.wing.right::before { background-position: 30% 10%; }
+.base-shadow { filter: drop-shadow(.11cqw -.14cqw .26cqw #371b0b73) drop-shadow(0 -.06cqw .07cqw #83531f5c); }
+.base-fold {
+  clip-path: polygon(0 99.7%, 48% 39.5%, 52% 39.5%, 100% 99.7%, 100% 100%, 0 100%);
+  background:
+    radial-gradient(ellipse at 46% 60%, #98511214, transparent 40%),
+    linear-gradient(127deg, #fff1d3 12%, #fae7c8 41%, #f7e3c5 58%, #e7cda5);
+  box-shadow: inset 0 -1px 1px #ac845370, inset 0 -3px 4px #ffffe835;
+}
+.base-fold::before { background-position: left bottom; }
+.lid {
+  --triangle: polygon(0 0, 100% 0, 99.65% 1.3%, 53.8% 94.55%, 52% 98%, 51.2% 99.2%, 50.3% 100%, 49.7% 100%, 48.8% 99.2%, 48% 98%, 46.2% 94.55%, .35% 1.3%);
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  height: 62.7%;
+  width: 100%;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.lid-front, .lid-inside { backface-visibility: hidden; }
+.lid-front {
+  filter:
+    drop-shadow(.05cqw .18cqw .11cqw #4b2403b0)
+    drop-shadow(.38cqw .83cqw .63cqw #401a034d)
+    drop-shadow(.21cqw 1.65cqw 1.8cqw #7e420b24);
+}
+.lid-face, .lid-inside {
+  border-radius: .66cqw .66cqw 0 0;
+  clip-path: var(--triangle);
+}
+.lid-face {
+  background:
+    linear-gradient(182deg, #fffff638, transparent 13%, #d4ad780d 80%, #82511426),
+    radial-gradient(ellipse 67% 124% at 10% 9%, #fff9dd, transparent),
+    linear-gradient(105deg, #ffedc7, #fff0d3 42%, #efddbc 82%, #e9d1ad);
+  box-shadow: inset 0 1px .4cqw #fffefa;
+}
+.lid-face::before { background-position: 45% 28%; }
+.lid-shade { opacity: 0; background: #543017; }
+.lid-inside {
+  transform: rotateY(180deg);
+  background: linear-gradient(#8e653d, #dcb57f 6%, #f4dab2 55%, #ffeccc);
+}
+.edging { width: 100%; height: 100%; opacity: .8; }
+.dedication {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  white-space: nowrap;
+  font: 400 9.1cqw/1 var(--script);
+  color: #523520;
+  text-shadow: 0 1px .2px #fff4d5b0;
+  mix-blend-mode: multiply;
+}
+.seal {
+  z-index: 5;
+  position: absolute;
+  top: 56.3%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 19%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: inherit;
+  touch-action: none;
+}
+.seal:focus-visible {
+  outline: .45cqw solid #952b18;
+  outline-offset: 1.5cqw;
+}
+.wax {
+  pointer-events: none;
+  filter:
+    drop-shadow(.12cqw .19cqw .12cqw #290e00c9)
+    drop-shadow(.43cqw .79cqw .56cqw #4217008a)
+    drop-shadow(.92cqw 1.55cqw 1.3cqw #70340559);
+  transition: transform .38s cubic-bezier(.28,.72,.2,1);
+}
+.wax-whole, .wax-piece { background: url('./assets/wax.webp') center / contain no-repeat; }
+.wax-piece { visibility: hidden; }
+.wax-left {
+  clip-path: polygon(0 0, 56% 0, 44% 25%, 52% 32%, 45% 47%, 54% 55%, 43% 72%, 49% 78%, 41% 100%, 0 100%);
+}
+.wax-right {
+  clip-path: polygon(100% 0, 56% 0, 44% 25%, 52% 32%, 45% 47%, 54% 55%, 43% 72%, 49% 78%, 41% 100%, 100% 100%);
+}
+.ready.sealed .seal { cursor: pointer; }
+.ready.sealed .seal::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(#ffe098a6 45%, transparent 72%);
+  animation: beacon 3.4s ease-in-out infinite;
+}
+.ready.sealed .seal:hover .wax, .ready.sealed .seal:focus-visible .wax {
+  transform: scale(1.065) rotate(2deg);
+}
+@keyframes beacon {
+  0%, 100% { opacity: .5; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+.opening .envelope, .reading .envelope { pointer-events: none; cursor: default; }
+.reading .insert { opacity: 0; transition: opacity .15s; }
+.opening .seal:focus-visible, .reading .seal:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ready.sealed .seal:hover .wax { transform: none; }
+}
