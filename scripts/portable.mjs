@@ -33,9 +33,12 @@ const page = text('dist/index.html')
     '<script type="module">' + text('dist/' + name).replace(/<\/script/gi, '<\\/script') + '</script>')
   .replace('</body>', () => '<script type="text/plain" id="credits">' + credits + '</script>\n  </body>')
 
-if (!page.includes('<style>') || /(?:src|href)="\.\/assets\//.test(page)) {
+if (!page.includes('<style>') || !page.includes('<script type="module">') ||
+    /(?:src|href)="(?:\.\/assets\/|[^"]+\.tsx")/.test(page)) {
   throw Error('Unexpected build structure. Check portable file references.')
 }
 mkdirSync('outputs', { recursive: true })
 writeFileSync('outputs/index.html', page)
-console.log('Created outputs/index.html for offline viewing.')
+// GitHub Pages publishes the root of main directly, without a Vite build step.
+writeFileSync('index.html', page)
+console.log('Built GitHub Pages index.html and offline outputs/index.html.')

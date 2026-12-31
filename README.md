@@ -4,7 +4,7 @@ A candlelit countdown and a personal letter for Aartii. The seal becomes availab
 
 ## Open it
 
-Double-click the supplied `index.html` in the standalone download, or open `outputs/index.html` after building. It includes the pictures, fonts, sound code and application. The `index.html` at the root of the **source project** is Vite’s development entry point and needs the development server.
+Visit [the live page](https://raunakkkkkkkk.github.io/2027/) or open the root `index.html` offline. It includes the pictures, fonts, sound code and application. The development entry point is `src/index.html`.
 
 Choose **Sound off** to enable the room tone, ticking, bell and paper sounds. Drag the envelope with a mouse or finger. Once midnight arrives, click or tap the heart seal. Use Tab to focus a control, Enter or Space to activate it, and the arrow keys to nudge the focused envelope. The letter scrolls. Close it with the × button, Escape or a click outside the paper. Press the seal again to reread it. Reduced motion follows the operating system setting.
 
@@ -26,7 +26,9 @@ npm run build
 npm run preview
 ```
 
-Publish the **contents of `dist/`** to a static host with `index.html` at the root of the site. Keep the `assets/` folder intact. For a Git-connected host use `npm run build` as the build command and `dist` as the publish directory. Relative paths also support a subdirectory. The build additionally creates a single portable `outputs/index.html` which can be served by itself on a host allowing inline scripts and styles.
+GitHub Pages publishes the root of `main`. After editing the source, run `npm run build` and commit the regenerated root `index.html` along with your source changes. Push to `main` to update the site. The build also writes an identical portable copy to `outputs/index.html`.
+
+For another static host, publish the contents of `dist/` with the `assets/` folder intact. The relative paths also support a subdirectory.
 
 The local clock determines when the envelope opens. The code compares the absolute timestamp `2027-01-01T00:00:00+05:30` with `Date.now()`, so time zones do not affect the deadline. A sleeping or backgrounded browser can delay the transition until it resumes. The clock resynchronizes on focus and visibility changes.
 

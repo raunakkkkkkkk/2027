@@ -1,1 +1,2 @@
 src/message.txt text eol=lf
+/index.html text eol=lf linguist-generated=true
