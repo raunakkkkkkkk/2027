@@ -72,7 +72,7 @@ export function App() {
           <div className="caption" key={String(ready)}>
             <Lock ready={ready} />
             {ready ? <span>Break the seal to open your letter</span> :
-              <span>Opens at midnight <b>·</b> 1 Jan 2027 IST</span>}
+              <span>Opens at 12:19 AM <b>·</b> 1 Jan 2027 IST</span>}
           </div>
         </div>
       </section>

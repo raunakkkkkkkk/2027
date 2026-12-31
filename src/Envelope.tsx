@@ -85,7 +85,7 @@ export function Envelope({ sound, reduced, ready, phase, onStart, onRead }: Prop
             <div className="lid-inside stock" />
           </div>
           <button className="seal" type="button" ref={seal} data-testid="seal"
-            aria-label={ready ? 'Break the wax seal and open the letter' : 'Wax seal, locked until midnight on 1 January 2027 IST'}
+            aria-label={ready ? 'Break the wax seal and open the letter' : 'Wax seal, locked until 12:19 AM on 1 January 2027 IST'}
             aria-disabled={!ready || busy} onClick={activate}>
             <span className="wax">
               <span className="wax-whole" />

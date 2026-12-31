@@ -1,12 +1,12 @@
 # A letter for 2027
 
-A candlelit countdown and a personal letter for Aartii. The seal becomes available at **1 January 2027, 12:00 AM India Standard Time**. This is 31 December 2026 at 18:30 UTC.
+A candlelit countdown and a personal letter for Aartii. The seal becomes available at **1 January 2027, 12:19 AM India Standard Time**. This is 31 December 2026 at 18:49 UTC.
 
 ## Open it
 
 Visit [the live page](https://raunakkkkkkkk.github.io/2027/) or open the root `index.html` offline. It includes the pictures, fonts, sound code and application. The development entry point is `src/index.html`.
 
-Choose **Sound off** to enable the room tone, ticking, bell and paper sounds. Drag the envelope with a mouse or finger. Once midnight arrives, click or tap the heart seal. Use Tab to focus a control, Enter or Space to activate it, and the arrow keys to nudge the focused envelope. The letter scrolls. Close it with the × button, Escape or a click outside the paper. Press the seal again to reread it. Reduced motion follows the operating system setting.
+Choose **Sound off** to enable the room tone, ticking, bell and paper sounds. Drag the envelope with a mouse or finger. At 12:19 AM IST, click or tap the heart seal. Use Tab to focus a control, Enter or Space to activate it, and the arrow keys to nudge the focused envelope. The letter scrolls. Close it with the × button, Escape or a click outside the paper. Press the seal again to reread it. Reduced motion follows the operating system setting.
 
 ## Run the source
 
@@ -30,7 +30,7 @@ GitHub Pages publishes the root of `main`. After editing the source, run `npm ru
 
 For another static host, publish the contents of `dist/` with the `assets/` folder intact. The relative paths also support a subdirectory.
 
-The local clock determines when the envelope opens. The code compares the absolute timestamp `2027-01-01T00:00:00+05:30` with `Date.now()`, so time zones do not affect the deadline. A sleeping or backgrounded browser can delay the transition until it resumes. The clock resynchronizes on focus and visibility changes.
+The local clock determines when the envelope opens. The code compares the absolute timestamp `2027-01-01T00:19:00+05:30` with `Date.now()`, so time zones do not affect the deadline. A sleeping or backgrounded browser can delay the transition until it resumes. The clock resynchronizes on focus and visibility changes.
 
 **Privacy** — The letter ships inside the page. Someone with the file or site address can inspect it or change the device clock to read it early. Share it only with the intended reader if privacy matters. No page data is uploaded by the application.
 

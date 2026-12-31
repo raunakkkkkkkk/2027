@@ -4,7 +4,7 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
-const midnight = Date.parse('2026-12-31T18:30:00Z')
+const midnight = Date.parse('2026-12-31T18:49:00Z')
 const original = (await readFile('src/message.txt', 'utf8')).replaceAll('\r\n', '\n')
 // The supplied text, including blank lines and double spaces.
 assert.equal(createHash('sha256').update(original).digest('hex'),
@@ -34,7 +34,7 @@ async function exercise(phone) {
   const message = page.getByTestId('message')
   const clock = page.getByTestId('countdown')
   const sound = page.getByTestId('sound')
-  // Keep the timer still while inspecting the digits. After midnight let time
+  // Keep the timer still while inspecting the digits. After unlocking let time
   // advance again, as the GSAP ticker also uses Date.now() for its frame deltas.
   await page.addInitScript(time => {
     const reloaded = sessionStorage.getItem('afterMidnight')

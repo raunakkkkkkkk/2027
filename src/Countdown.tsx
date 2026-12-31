@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { LetterSound } from './sound'
 
-// Midnight in Asia/Kolkata. Use an explicit offset even when the visitor travels.
-export const MIDNIGHT = Date.parse('2027-01-01T00:00:00+05:30')
+// Opening time in Asia/Kolkata. Use an explicit offset even when the visitor travels.
+export const MIDNIGHT = Date.parse('2027-01-01T00:19:00+05:30')
 
 function secondsLeft() {
   return Math.max(0, Math.ceil((MIDNIGHT - Date.now()) / 1000))
@@ -54,7 +54,7 @@ export function Countdown({ seconds }: { seconds: number }) {
     seconds % 60,
   ]
   return (
-    <div role="timer" aria-label="Time until midnight in India" className="countdown" data-testid="countdown">
+    <div role="timer" aria-label="Time until 12:19 AM in India" className="countdown" data-testid="countdown">
       {units.map((name, i) => (
         <div className="unit" key={name}>
           <span className="digits">
